@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vite/
+.vercel/
+*.log
+vite-dev.err
+
+# Copias originales con nombres duplicados; la versión integrada vive en public/flowers/.
+index..html
+script..js
+style..css
+
+# Fondos antiguos que la versión actual ya no utiliza.
+assets/birthday-cinema-bg.png
+assets/birthday-elegant-bg.png
+assets/fotos/
+assets/videos/

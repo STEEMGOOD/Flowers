@@ -1,439 +1,399 @@
-<!DOCTYPE html>
-<html lang="en" >
-<head>
-  <meta charset="UTF-8">
-  <title>Flores y corazones</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<!-- partial:index.partial.html -->
-<body class="container">
-  <div class="night"></div>
-  <div class="flowers">
-    <div class="flower flower--1">
-      <div class="flower__leafs flower__leafs--1">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
-
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
-
-      </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-        <div class="flower__line__leaf flower__line__leaf--5"></div>
-        <div class="flower__line__leaf flower__line__leaf--6"></div>
-      </div>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Feliz cumple, hermana de otra madre</title>
+    <meta
+      name="description"
+      content="Una página sorpresa de cumpleaños hecha como una experiencia interactiva."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ribbon ribbon--one"></span>
+      <span class="ribbon ribbon--two"></span>
+      <span class="ribbon ribbon--three"></span>
+      <span class="ornament ornament--top-left"></span>
+      <span class="ornament ornament--bottom-right"></span>
+      <span class="spark-field spark-field--one"></span>
+      <span class="spark-field spark-field--two"></span>
+      <span class="frame-line frame-line--one"></span>
+      <span class="frame-line frame-line--two"></span>
     </div>
 
-    <div class="flower flower--2">
-      <div class="flower__leafs flower__leafs--2">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
+    <main class="experience" id="experience">
+      <aside class="progress" aria-label="Progreso de la sorpresa">
+        <p id="progressLabel">Escena 01</p>
+        <div class="progress__line"><span id="progressFill"></span></div>
+      </aside>
 
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
-
+      <div class="control-bar" aria-label="Controles de la experiencia">
+        <button class="icon-button" type="button" data-control="party" aria-label="Lanzar confeti">
+          <i data-lucide="sparkles"></i>
+          <span>Fiesta</span>
+        </button>
+        <button class="icon-button" type="button" data-control="theme" aria-label="Cambiar tema">
+          <i data-lucide="moon-star"></i>
+          <span>Tema</span>
+        </button>
+        <button class="icon-button" type="button" data-control="spotlight" aria-label="Activar brillo">
+          <i data-lucide="wand-sparkles"></i>
+          <span>Brillo</span>
+        </button>
+        <button class="icon-button" type="button" data-control="palette" aria-label="Cambiar estilo">
+          <i data-lucide="palette"></i>
+          <span>Estilo</span>
+        </button>
+        <button class="icon-button" type="button" data-control="customizer" aria-label="Personalizar página">
+          <i data-lucide="settings-2"></i>
+          <span>Personalizar</span>
+        </button>
+        <button class="icon-button" type="button" data-restart aria-label="Volver al inicio">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Inicio</span>
+        </button>
       </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-      </div>
-    </div>
 
-    <div class="flower flower--3">
-      <div class="flower__leafs flower__leafs--3">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
+      <section class="customizer" id="customizer" aria-hidden="true">
+        <form class="customizer__panel" id="customizerForm">
+          <div class="customizer__head">
+            <div>
+              <p class="eyebrow">Personalización</p>
+              <h2>Ajustes de la sorpresa</h2>
+            </div>
+            <button class="tiny-button" type="button" data-close-customizer aria-label="Cerrar ajustes">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="customizer__grid">
+            <label>
+              <span>Para</span>
+              <input id="customName" type="text" name="name" autocomplete="off" />
+            </label>
+            <label>
+              <span>Apodo</span>
+              <input id="customNickname" type="text" name="nickname" autocomplete="off" />
+            </label>
+            <label>
+              <span>De parte de</span>
+              <input id="customAuthor" type="text" name="author" autocomplete="off" />
+            </label>
+            <label>
+              <span>Fecha o frase</span>
+              <input id="customEventDate" type="text" name="eventDate" autocomplete="off" />
+            </label>
+            <label class="customizer__wide">
+              <span>Línea principal</span>
+              <input id="customOpeningLine" type="text" name="openingLine" autocomplete="off" />
+            </label>
+            <label class="customizer__wide">
+              <span>Firma</span>
+              <input id="customSignature" type="text" name="signature" autocomplete="off" />
+            </label>
+          </div>
+          <div class="customizer__actions">
+            <button class="secondary-button" type="button" data-reset-customizer>
+              <i data-lucide="rotate-ccw"></i>
+              Restaurar
+            </button>
+            <button class="primary-button" type="submit">
+              <i data-lucide="save"></i>
+              Guardar
+            </button>
+          </div>
+        </form>
+      </section>
 
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
+      <div class="scene-dots" id="sceneDots" aria-label="Ir a una escena"></div>
 
-      </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-      </div>
-    </div>
-    <div class="flower flower--4">
-      <div class="flower__leafs flower__leafs--3">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
-
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
-
-      </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-      </div>
-    </div>
-
-    <div class="grow-ans" style="--d:1.2s">
-      <div class="flower__g-long">
-        <div class="flower__g-long__top"></div>
-        <div class="flower__g-long__bottom"></div>
-      </div>
-    </div>
-
-    <div class="growing-grass">
-      <div class="flower__grass flower__grass--1">
-        <div class="flower__grass--top"></div>
-        <div class="flower__grass--bottom"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
-        <div class="flower__grass__overlay"></div>
-      </div>
-    </div>
-
-    <div class="growing-grass">
-      <div class="flower__grass flower__grass--2">
-        <div class="flower__grass--top"></div>
-        <div class="flower__grass--bottom"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
-        <div class="flower__grass__overlay"></div>
-      </div>
-    </div>
-
-    <div class="grow-ans" style="--d:2.4s">
-      <div class="flower__g-right flower__g-right--1">
-        <div class="leaf"></div>
-      </div>
-    </div>
-
-    <div class="grow-ans" style="--d:2.8s">
-      <div class="flower__g-right flower__g-right--2">
-        <div class="leaf"></div>
-      </div>
-    </div>
-
-    <div class="grow-ans" style="--d:2.8s">
-      <div class="flower__g-front">
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
-          <div class="flower__g-front__leaf"></div>
+      <section class="scene is-active scene--hero" data-scene="0">
+        <div class="scene__content scene__content--center hero-panel">
+          <p class="eyebrow">Una sorpresa para</p>
+          <h1 id="heroName">Mi hermana de otra madre</h1>
+          <p class="lead" id="heroLine">
+            Hay personas que no son familia por sangre, pero sí por destino.
+          </p>
+          <div class="personal-glance" aria-label="Detalles personalizados">
+            <span>
+              <strong>Apodo</strong>
+              <em id="personalNickname">La protagonista</em>
+            </span>
+            <span>
+              <strong>Fecha</strong>
+              <em id="personalDate">Un cumple inolvidable</em>
+            </span>
+            <span>
+              <strong>Firma</strong>
+              <em id="personalSignature">Con todo mi cariño</em>
+            </span>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" data-next>
+              <i data-lucide="arrow-right"></i>
+              Continuar
+            </button>
+            <button class="secondary-button" type="button" data-control="party">
+              <i data-lucide="party-popper"></i>
+              Celebrar
+            </button>
+          </div>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
-          <div class="flower__g-front__leaf"></div>
+      </section>
+
+      <section class="scene scene--dedication" data-scene="1">
+        <div class="scene__content split-layout">
+          <div>
+            <p class="eyebrow">Capítulo uno</p>
+            <h2>Hoy todo esto existe porque tú haces bonito el mundo.</h2>
+            <div class="micro-actions">
+              <button class="mini-button" type="button" data-reveal-note>
+                <i data-lucide="gift"></i>
+                Abrir promesa
+              </button>
+              <button class="mini-button" type="button" data-control="spotlight">
+                <i data-lucide="sparkle"></i>
+                Dar brillo
+              </button>
+            </div>
+          </div>
+          <div class="glass-note">
+            <p id="introCopy">
+              No todos los regalos caben en una caja. Algunos se hacen con recuerdos,
+              canciones, frases internas y todo lo que aún falta por vivir.
+            </p>
+            <div class="signature-strip">
+              <span>Hecha por</span>
+              <strong id="dedicationAuthor">Tu persona favorita</strong>
+            </div>
+            <div class="promise-box" id="promiseBox">
+              Promesa desbloqueada: este regalo va a crecer contigo y con todos los
+              recuerdos que todavía nos faltan por vivir.
+            </div>
+          </div>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
-          <div class="flower__g-front__leaf"></div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="primary-button" type="button" data-next>
+            <i data-lucide="arrow-right"></i>
+            Continuar
+          </button>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
-          <div class="flower__g-front__leaf"></div>
+      </section>
+
+      <section class="scene scene--memories" data-scene="2">
+        <div class="scene__content">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Galería de escenas</p>
+              <h2>Momentos que merecen repetirse.</h2>
+            </div>
+            <button class="mini-button" type="button" id="shuffleMemories">
+              <i data-lucide="shuffle"></i>
+              Mezclar
+            </button>
+          </div>
+          <div class="memory-strip" id="memoryStrip"></div>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
-          <div class="flower__g-front__leaf"></div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="primary-button" type="button" data-next>
+            <i data-lucide="arrow-right"></i>
+            Continuar
+          </button>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
-          <div class="flower__g-front__leaf"></div>
+      </section>
+
+      <section class="scene scene--reasons" data-scene="3">
+        <div class="scene__content scene__content--center">
+          <p class="eyebrow">Razones oficiales</p>
+          <h2>Por qué eres imposible de reemplazar.</h2>
+          <div class="reason-card">
+            <div class="reason-card__top">
+              <span id="reasonCounter">01 / 06</span>
+              <button class="tiny-button" type="button" data-reason-action="save">
+                <i data-lucide="heart"></i>
+                Guardar
+              </button>
+            </div>
+            <p id="reasonText"></p>
+            <div class="reason-actions">
+              <button class="mini-button" type="button" data-reason-action="prev">
+                <i data-lucide="chevron-left"></i>
+                Anterior
+              </button>
+              <button class="mini-button" type="button" id="reasonButton" data-reason-action="next">
+                <i data-lucide="chevron-right"></i>
+                Otra razón
+              </button>
+              <button class="mini-button" type="button" data-reason-action="random">
+                <i data-lucide="dice-5"></i>
+                Sorpresa
+              </button>
+            </div>
+            <div class="saved-reasons" id="savedReasons" aria-live="polite"></div>
+          </div>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
-          <div class="flower__g-front__leaf"></div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="primary-button" type="button" data-next>
+            <i data-lucide="arrow-right"></i>
+            Continuar
+          </button>
         </div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
-          <div class="flower__g-front__leaf"></div>
+      </section>
+
+      <section class="scene scene--awards" data-scene="4">
+        <div class="scene__content">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Premiación</p>
+              <h2>Reconocimientos totalmente serios.</h2>
+            </div>
+            <button class="mini-button" type="button" id="crownAwards">
+              <i data-lucide="crown"></i>
+              Coronar
+            </button>
+          </div>
+          <div class="award-grid" id="awardGrid"></div>
         </div>
-        <div class="flower__g-front__line"></div>
-      </div>
-    </div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="primary-button" type="button" data-next>
+            <i data-lucide="arrow-right"></i>
+            Continuar
+          </button>
+        </div>
+      </section>
 
-    <div class="grow-ans" style="--d:3.2s">
-      <div class="flower__g-fr">
-        <div class="leaf"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
-      </div>
-    </div>
+      <section class="scene scene--people" data-scene="5">
+        <div class="scene__content people-overview">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Regalo compartido</p>
+              <h2>Seis personas guardaron una sorpresa para ti.</h2>
+            </div>
+          </div>
+          <p class="lead people-lead">
+            Cada persona preparó algo diferente con mucho cariño. Entra una por una y
+            descubre cada parte sin adelantarte.
+          </p>
+          <div class="person-grid person-grid--overview" id="personGrid" aria-label="Personas que participan"></div>
+        </div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="primary-button" type="button" data-next>
+            <i data-lucide="arrow-right"></i>
+            Continuar
+          </button>
+        </div>
+      </section>
 
-    <div class="long-g long-g--0">
-      <div class="grow-ans" style="--d:3s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:2.2s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.4s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.6s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
+      <div id="contributorPages"></div>
 
-    <div class="long-g long-g--1">
-      <div class="grow-ans" style="--d:3.6s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.8s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:4s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.2s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
+      <section class="scene scene--letter" data-scene="6">
+        <div class="scene__content letter-layout">
+          <div>
+            <p class="eyebrow">Carta final</p>
+            <h2 id="letterTitle">Para ti, mi hermana de otra madre</h2>
+            <button class="mini-button" type="button" id="openLetter">
+              <i data-lucide="lock-keyhole-open"></i>
+              Abrir carta
+            </button>
+          </div>
+          <article class="letter-paper is-sealed" id="letterBody"></article>
+        </div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="primary-button" type="button" data-next>
+            <i data-lucide="arrow-right"></i>
+            Continuar
+          </button>
+        </div>
+      </section>
 
-    <div class="long-g long-g--2">
-      <div class="grow-ans" style="--d:4s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.2s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.4s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.6s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
+      <section class="scene scene--credits" data-scene="7">
+        <div class="scene__content scene__content--center credits-roll">
+          <p class="eyebrow">Antes del final</p>
+          <h2 id="creditsName">Ella</h2>
+          <dl>
+            <div>
+              <dt>Dirección emocional</dt>
+              <dd id="creditsAuthor">Tu persona favorita</dd>
+            </div>
+            <div>
+              <dt>Género</dt>
+              <dd>Amistad, familia y caos bonito</dd>
+            </div>
+            <div>
+              <dt>Estado</dt>
+              <dd>Todavía falta algo...</dd>
+            </div>
+          </dl>
+          <button class="primary-button" type="button" id="finalButton" data-next>
+            <i data-lucide="sparkles"></i>
+            Continuar
+          </button>
+        </div>
+        <div class="scene__actions">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="secondary-button" type="button" data-restart>
+            <i data-lucide="rotate-ccw"></i>
+            Inicio
+          </button>
+        </div>
+      </section>
 
-    <div class="long-g long-g--3">
-      <div class="grow-ans" style="--d:4s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.2s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:3s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.6s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
+      <section class="scene scene--flowers" data-scene="8">
+        <div class="flower-finale">
+          <iframe
+            class="flower-finale__frame"
+            title="Flores y corazones para Tatis"
+            data-finale-frame
+            data-src="/flowers/index.html"
+          ></iframe>
+          <div class="flower-finale__copy">
+            <p>Para mi hermanita</p>
+            <h2>Feliz cumpleaños, sister.</h2>
+            <span>Siempre vas a ser mi hermana.</span>
+          </div>
+        </div>
+        <div class="scene__actions scene__actions--flowers">
+          <button class="secondary-button" type="button" data-prev>
+            <i data-lucide="arrow-left"></i>
+            Volver
+          </button>
+          <button class="secondary-button" type="button" data-restart>
+            <i data-lucide="rotate-ccw"></i>
+            Inicio
+          </button>
+        </div>
+      </section>
+    </main>
 
-    <div class="long-g long-g--4">
-      <div class="grow-ans" style="--d:4s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.2s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:3s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.6s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
-
-    <div class="long-g long-g--5">
-      <div class="grow-ans" style="--d:4s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.2s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:3s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.6s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
-
-    <div class="long-g long-g--6">
-      <div class="grow-ans" style="--d:4.2s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.4s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.6s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:4.8s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
-
-    <div class="long-g long-g--7">
-      <div class="grow-ans" style="--d:3s">
-        <div class="leaf leaf--0"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.2s">
-        <div class="leaf leaf--1"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.5s">
-        <div class="leaf leaf--2"></div>
-      </div>
-      <div class="grow-ans" style="--d:3.6s">
-        <div class="leaf leaf--3"></div>
-      </div>
-    </div>
-  </div>
-  <script src="main.js"></script>
-  <div class="bubbles">
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-    </div>
-    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
-        <title>heart22</title>
-        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
-      </svg>
-</body>
-<!-- partial -->
-  <script  src="./script.js"></script>
-
-</body>
+    <script type="module" src="/script.js"></script>
+  </body>
 </html>
